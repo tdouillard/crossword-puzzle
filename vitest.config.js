@@ -8,6 +8,7 @@ export default defineConfig({
             provider: 'v8',
             reporter: ['text', 'html', 'lcov'],
             reportsDirectory: 'coverage',
+            reportOnFailure: true,
             exclude: ['node_modules/', 'dist/']
         }
     }
