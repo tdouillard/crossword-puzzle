@@ -14,7 +14,7 @@
 - `src/grid-tools/`: `CrosswordEngine` (grid model, verification, progress), `CrosswordGridRenderer` (DOM, input, hint popup), `CrosswordClueManager`; tests sit next to them as `*.test.js`.
 - Puzzle data: `public/crossword.json`, fetched at runtime from `import.meta.env.BASE_URL`.
 - `vite.config.js` sets `base: '/crossword-puzzle/'` for GitHub Pages; keep it.
-- CI: `.github/workflows/ci.yml` (tests + Hub test badges). Deploy: `.github/workflows/deploy-gh-pages.yml` (builds and publishes `dist/` to `gh-pages`).
+- CI: `.github/workflows/ci.yml` (tests + Hub test badges). Deploy: `.github/workflows/deploy-gh-pages.yml` (pushes to `dev` build `dist/` and deploy it with GitHub Pages via Actions).
 
 ## Conventions
 - Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
@@ -27,7 +27,7 @@
 - Don't remove the Hub badge from the README: it lists the repo on the Hub.
 - Don't commit secrets.
 - Don't commit `dist/` or `coverage/`.
-- Don't change the Vite `base` or the `gh-pages` deploy without updating the Pages setup.
+- Don't change the Vite `base` or the Pages deploy workflow without checking the Pages setup (source: GitHub Actions).
 
 ## Verification
 - Run `npm run test:run` and `npm run lint`.

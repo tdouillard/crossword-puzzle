@@ -76,7 +76,7 @@ vitest.config.js      test and coverage config (jsdom, v8 coverage)
 
 ## Deployment
 
-`.github/workflows/deploy-gh-pages.yml` runs `npm ci` and `npm run build`, then publishes `dist/` to the `gh-pages` branch with `peaceiris/actions-gh-pages`. It runs on a push to `main` or by hand from the Actions tab (*workflow_dispatch*). GitHub Pages serves the `gh-pages` branch.
+Pushes to `dev` build `dist/` and deploy it with GitHub Pages (Actions), at https://tdouillard.github.io/crossword-puzzle/. The workflow is `.github/workflows/deploy-gh-pages.yml`; it can also be run by hand from the Actions tab (*workflow_dispatch*).
 
 ## Roadmap
 
