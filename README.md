@@ -1,5 +1,7 @@
 # crossword-puzzle
 
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
+
 [![CI](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/tdouillard/crossword-puzzle/branch/dev/graph/badge.svg?token=)](https://codecov.io/gh/tdouillard/crossword-puzzle)
 
