@@ -1,7 +1,8 @@
 # crossword-puzzle
 
 [![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://tdouillard.github.io/hub/)
-[![codecov](https://codecov.io/gh/tdouillard/crossword-puzzle/graph/badge.svg)](https://codecov.io/gh/tdouillard/crossword-puzzle)
+[![tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fcrossword-puzzle%2Fbadges%2Ftests.json)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fcrossword-puzzle%2Fbadges%2Fcoverage.json)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
 [![CI](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
 
 <!-- hub: kind=game icon=crossword en="A French arrow-word puzzle (mots fléchés) to play in the browser" fr="Des mots fléchés à remplir dans le navigateur" de="Ein französisches Pfeilworträtsel (Mots fléchés) im Browser" -->
@@ -52,10 +53,11 @@ npm run preview   # serve the production build
 npm test          # Vitest in watch mode
 npm run test:run  # run the tests once (CI mode)
 npm run coverage  # tests + coverage (text, HTML and lcov in coverage/)
+npm run test:ci   # CI mode: tests + coverage, also writes junit.xml
 npm run lint      # ESLint
 ```
 
-After `npm run coverage`, open `coverage/index.html` for the full HTML report. `coverage/` is generated and ignored by Git.
+After `npm run coverage`, open `coverage/index.html` for the full HTML report. `coverage/` and `junit.xml` are generated and ignored by Git.
 
 ## Project structure
 
@@ -69,7 +71,7 @@ src/grid-tools/       crossword logic: CrosswordEngine, CrosswordGridRenderer, C
 scripts/              small Node script to load puzzle data into the engine
 vite.config.js        Vite config (base /crossword-puzzle/ for GitHub Pages, port 5173)
 vitest.config.js      test and coverage config (jsdom, v8 coverage)
-.github/workflows/    CI (tests + Codecov upload) and GitHub Pages deploy
+.github/workflows/    CI (tests + Hub test badges) and GitHub Pages deploy
 ```
 
 ## Deployment
@@ -85,7 +87,7 @@ vitest.config.js      test and coverage config (jsdom, v8 coverage)
 
 ## Contributing
 
-1. Create a branch: `feat/<topic>` or `fix/<topic>`.
+1. Branch from `dev` (the default branch): `feat/<topic>` or `fix/<topic>`, and open the PR against `dev`.
 2. `npm run test:run` passes and coverage does not drop.
 3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
 4. Open a PR with a short description, and a screenshot for UI changes.
