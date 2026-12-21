@@ -1,122 +1,99 @@
 # crossword-puzzle
 
-[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
-
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://tdouillard.github.io/hub/)
+[![tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fcrossword-puzzle%2Fbadges%2Ftests.json)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftdouillard%2Fcrossword-puzzle%2Fbadges%2Fcoverage.json)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
 [![CI](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/crossword-puzzle/actions/workflows/ci.yml)
-[![Coverage](https://codecov.io/gh/tdouillard/crossword-puzzle/branch/dev/graph/badge.svg?token=)](https://codecov.io/gh/tdouillard/crossword-puzzle)
 
-A small client-side crossword / mots fléchés web app built with plain JavaScript and Vite-friendly structure. It includes a playable grid, utilities in `src/grid-tools`, a small UI, and a lightweight test + coverage setup using Vitest.
+<!-- hub: kind=game icon=crossword en="A French arrow-word puzzle (mots fléchés) to play in the browser" fr="Des mots fléchés à remplir dans le navigateur" de="Ein französisches Pfeilworträtsel (Mots fléchés) im Browser" -->
+
+A small client-side crossword / mots fléchés web app in plain JavaScript, built with Vite. The puzzle is loaded from a JSON file and played directly in the browser.
+
+**Live:** https://tdouillard.github.io/crossword-puzzle/
+
+## Screenshots
+
+| Home | Playing |
+|---|---|
+| ![Home](screenshots/home.png) | ![Playing](screenshots/play.png) |
 
 ## Features
-- Interactive crossword grid and controls
-- Progress bar and status UI
-- Info popup and favicon (crossword icon)
-- Test runner (Vitest) with coverage reporting
 
-## Quick start
+- Interactive grid: one letter per white cell, with auto-advance to the next cell
+- Clue cells with a hint popup (closes on outside click or Escape)
+- Answer check button and progress bar
+- Puzzle data loaded from `public/crossword.json`
+- Unit tests with Vitest and coverage reporting
 
-Requirements: Node.js 16+ and npm
+## Getting started
 
-1. Install dependencies
+### Prerequisites
 
-```bash
+- Node 22+ (Vite 7 needs Node 20.19+)
+
+### Setup
+
+```sh
+git clone https://github.com/tdouillard/crossword-puzzle.git
 cd crossword-puzzle
 npm install
 ```
 
-2. Run development server
+### Run
 
-```bash
-npm run dev
+```sh
+npm run dev       # http://localhost:5173/crossword-puzzle/
+npm run build     # production build in dist/
+npm run preview   # serve the production build
 ```
 
-3. Build for production
+### Test
 
-```bash
-npm run build
+```sh
+npm test          # Vitest in watch mode
+npm run test:run  # run the tests once (CI mode)
+npm run coverage  # tests + coverage (text, HTML and lcov in coverage/)
+npm run test:ci   # CI mode: tests + coverage, also writes junit.xml
+npm run lint      # ESLint
 ```
 
-4. Preview the production build
+After `npm run coverage`, open `coverage/index.html` for the full HTML report. `coverage/` and `junit.xml` are generated and ignored by Git.
 
-```bash
-npm run preview
+## Project structure
+
+```
+index.html            main page (header, check button, progress bar, grid container)
+script.js             app bootstrap: loads the puzzle JSON and creates the renderer
+style.css             app styles
+favicon.svg           crossword-style favicon, referenced from index.html
+public/crossword.json puzzle data (copied to dist/ by Vite)
+src/grid-tools/       crossword logic: CrosswordEngine, CrosswordGridRenderer, CrosswordClueManager, with *.test.js next to them
+scripts/              small Node script to load puzzle data into the engine
+vite.config.js        Vite config (base /crossword-puzzle/ for GitHub Pages, port 5173)
+vitest.config.js      test and coverage config (jsdom, v8 coverage)
+.github/workflows/    CI (tests + Hub test badges) and GitHub Pages deploy
 ```
 
-## Tests & Coverage
+## Deployment
 
-This repository includes a minimal Vitest configuration. Run tests with:
+Pushes to `dev` build `dist/` and deploy it with GitHub Pages (Actions), at https://tdouillard.github.io/crossword-puzzle/. The workflow is `.github/workflows/deploy-gh-pages.yml`; it can also be run by hand from the Actions tab (*workflow_dispatch*).
 
-```bash
-npm test
-npm run test:run  # run tests in CI mode
-```
+## Roadmap
 
-Generate coverage (text + HTML) with:
-
-```bash
-npm run coverage
-```
-
-After running coverage, open `coverage/index.html` for the full HTML report.
-
-Notes:
-- The coverage folder is generated and should not be checked into Git. It's included in `.gitignore` by default.
-
-## Project Structure
-
-Important files and folders:
-
-- `index.html` - main entry page. Contains the info popup and favicon link.
-- `script.js` - application bootstrap and event wiring.
-- `style.css` - app styles.
-- `src/grid-tools/` - crossword logic (engine, renderer, clue manager).
-- `vitest.config.js` - test and coverage configuration.
-- `package.json` - scripts and devDependencies.
-- `favicon.svg` - project favicon (crossword-style SVG).
-- `coverage/` - generated test coverage reports (do not commit).
-
-## Development notes
-
-- The UI includes a small description/info popup (ℹ️) implemented directly in `index.html`. Move styles to `style.css` if you prefer a centralized stylesheet.
-- The favicon is an SVG at the project root and is referenced from `index.html` as `/favicon.svg`.
+- [ ] Show hints in the corresponding cells: clicking a clue highlights its cells and shows the hint inline or as an overlay, on mobile and desktop, accessibly (aria).
+- [ ] Fix grid verification: the *Vérifier les réponses* button should mark letters and words correctly and report an accurate score.
+- [ ] Fix the progress bar: it should show the percentage of correctly filled cells and update as the user types.
+- [ ] Cache answers and history: keep user answers (localStorage or IndexedDB) and add undo/redo.
 
 ## Contributing
 
-Contributions are welcome. Please open issues or PRs. Keep changes small and include tests where appropriate.
+1. Branch from `dev` (the default branch): `feat/<topic>` or `fix/<topic>`, and open the PR against `dev`.
+2. `npm run test:run` passes and coverage does not drop.
+3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
+4. Open a PR with a short description, and a screenshot for UI changes.
+
+Details in [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents: see [AGENTS.md](AGENTS.md).
 
 ## License
 
-This project is provided as-is. Add a license file if you intend to publish or share widely.
-
-## Roadmap / TODO
-
-Planned improvements and known work items:
-
-- [ ] Show hint in corresponding cells
-	- Implement showing clue/hint text inside or overlaying the grid cell(s) that correspond to the selected clue. Acceptance: clicking a clue highlights the correct cells and displays the hint inline or as an overlay; works on mobile and desktop; accessible (aria).
-
-- [ ] Fix Grid Verification
-	- Investigate and fix the verification logic so the 'Vérifier' button marks letters and words correctly and reports accurate scores.
-
-- [ ] Fix Progress Bar
-	- Ensure the progress bar reflects the percentage of correctly filled cells and updates in real-time as the user types.
-
-- [ ] Fix cache/history for answers
-	- Implement reliable caching/history for user answers (localStorage or IndexedDB) and add undo/redo history.
-
-- [ ] Create GitHub Actions config to generate static page
-	- Add a workflow to run tests, generate coverage, build the site, and deploy or upload artifacts (for example, to GitHub Pages).
-
-## GitHub Pages Deployment
-
-This repository includes a GitHub Actions workflow (`.github/workflows/deploy-gh-pages.yml`) which builds the site and publishes the `dist/` folder to the `gh-pages` branch using `peaceiris/actions-gh-pages`.
-
-How to use:
-
-1. Push to `main` or manually trigger the workflow from the Actions tab.
-2. The workflow runs `npm ci`, `npm run build` and deploys `dist/` to the `gh-pages` branch.
-3. Go to the repository's Settings → Pages and enable GitHub Pages using the `gh-pages` branch as the source.
-
-If you'd like a different branch or a custom domain configured automatically, tell me and I can update the workflow accordingly.
-
-
+No license file yet: the project is provided as-is.
