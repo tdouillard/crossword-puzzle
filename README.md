@@ -62,6 +62,7 @@ After `npm run coverage`, open `coverage/index.html` for the full HTML report. `
 ## Project structure
 
 ```
+CHANGELOG.md          versions and what changed for users, newest first
 index.html            main page (header, check button, progress bar, grid container)
 script.js             app bootstrap: loads the puzzle JSON and creates the renderer
 style.css             app styles

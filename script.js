@@ -1,5 +1,9 @@
 import CrosswordEngine from './src/grid-tools/CrosswordEngine.js';
 import { CrosswordGridRenderer } from './src/grid-tools/CrosswordGridRenderer.js';
+import { version } from './package.json';
+
+// The version comes from package.json, the one place it is written.
+document.getElementById('appVersion').textContent = `Version ${version}`;
 
 
 class CrosswordApp {

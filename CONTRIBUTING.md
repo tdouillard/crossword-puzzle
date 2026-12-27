@@ -16,6 +16,7 @@ Contributions are welcome: open an issue or a PR. Keep changes small and include
 ## Code
 
 - Plain JavaScript ES modules; the crossword logic lives in `src/grid-tools/`, tests next to the code as `*.test.js` (Vitest + jsdom).
+- A change users can notice adds a version at the top of `CHANGELOG.md` (feature = minor, fix = patch; docs, CI and internal changes need none), set in `package.json` and `package-lock.json`. CI checks it.
 - No new dependency without a reason in the PR.
 - Don't commit `dist/`, `coverage/` or secrets.
 - Keep the Hub badge at the top of the README: it lists the repo on the Hub.

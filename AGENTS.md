@@ -19,6 +19,7 @@
 ## Conventions
 - Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
 - Conventional Commits, one topic per PR.
+- Every change users can notice adds a version at the top of `CHANGELOG.md` in the same commit or PR (feature = minor, fix = patch; docs, CI and internal changes need none) and sets it in `package.json` and `package-lock.json`.
 - No new dependency without a reason in the PR.
 - New logic in `src/grid-tools/` comes with a test next to it.
 - UI text is in French.
