@@ -23,6 +23,7 @@ A small client-side crossword / mots fléchés web app in plain JavaScript, buil
 - Clue cells with a hint popup (closes on outside click or Escape)
 - Answer check button and progress bar
 - Puzzle data loaded from `public/crossword.json`
+- The version at the bottom of the page opens a "What's new" panel with the changes of each version (`CHANGELOG.md`)
 - Unit tests with Vitest and coverage reporting
 
 ## Getting started
@@ -69,6 +70,8 @@ style.css             app styles
 favicon.svg           crossword-style favicon, referenced from index.html
 public/crossword.json puzzle data (copied to dist/ by Vite)
 src/grid-tools/       crossword logic: CrosswordEngine, CrosswordGridRenderer, CrosswordClueManager, with *.test.js next to them
+src/changelog-line.js the version line and its "What's new" panel (with its test next to it)
+vendor/hub-kit/       copy of the Hub kit's changelog panel (kit-v0.4.1), not edited by hand
 scripts/              small Node script to load puzzle data into the engine
 vite.config.js        Vite config (base /crossword-puzzle/ for GitHub Pages, port 5173)
 vitest.config.js      test and coverage config (jsdom, v8 coverage)

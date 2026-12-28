@@ -1,9 +1,13 @@
 import CrosswordEngine from './src/grid-tools/CrosswordEngine.js';
 import { CrosswordGridRenderer } from './src/grid-tools/CrosswordGridRenderer.js';
 import { version } from './package.json';
+import { defineChangelogLine, loadChangelog } from './src/changelog-line.js';
 
-// The version comes from package.json, the one place it is written.
-document.getElementById('appVersion').textContent = `Version ${version}`;
+// The version comes from package.json, the one place it is written. The line opens the "What's new" panel.
+const versionLine = document.getElementById('appVersion');
+versionLine.setAttribute('version', version);
+versionLine.load = loadChangelog;
+defineChangelogLine();
 
 
 class CrosswordApp {

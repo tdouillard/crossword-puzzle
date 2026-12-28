@@ -607,10 +607,23 @@ body {
   border: 1px solid #b3d7ff;
 }
 
+/* The "What's new" panel (vendor/hub-kit/elements/changelog.css) is a white card with the game's violet accent. It is appended
+   to <body>, so these colours on :root reach it. */
+:root {
+  --hcl-bg: #ffffff;
+  --hcl-text: #1f2937;
+  --hcl-mute: #4b5563;
+  --hcl-accent: #5a4bd1;
+  --hcl-on-accent: #ffffff;
+  --hcl-line: #e5e7eb;
+  --hcl-font: Arial, sans-serif;
+}
+
+/* The version line sits on the gradient: light text, and a yellow dot that shows on it. */
 .app-version {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 12px;
+  --hcl-text: #ffffff;
+  --hcl-mute: #ffffff;
+  --hcl-accent: #fde047;
   margin: 30px 0 0;
 }
 

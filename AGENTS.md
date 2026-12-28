@@ -11,6 +11,10 @@
 ## Stack and layout
 - Plain JavaScript (ES modules), Vite 7, Vitest 3 with jsdom and v8 coverage. No framework.
 - `index.html` + `script.js` (bootstrap) + `style.css` at the root.
+- `vendor/hub-kit/`: copies of the Hub kit's changelog panel from `kit-v0.4.1` (`changelog.js`, `elements/changelog.js`,
+  `elements/changelog.css`), copied byte for byte. Don't edit them by hand: copy them again from the Hub's tag.
+- `src/changelog-line.js` registers `<hub-changelog>` (the version line of `index.html`, which opens the "What's new" panel from
+  `CHANGELOG.md`, loaded as text in its own chunk).
 - `src/grid-tools/`: `CrosswordEngine` (grid model, verification, progress), `CrosswordGridRenderer` (DOM, input, hint popup), `CrosswordClueManager`; tests sit next to them as `*.test.js`.
 - Puzzle data: `public/crossword.json`, fetched at runtime from `import.meta.env.BASE_URL`.
 - `vite.config.js` sets `base: '/crossword-puzzle/'` for GitHub Pages; keep it.
