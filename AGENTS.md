@@ -11,7 +11,7 @@
 ## Stack and layout
 - Plain JavaScript (ES modules), Vite 7, Vitest 3 with jsdom and v8 coverage. No framework.
 - `index.html` + `script.js` (bootstrap) + `style.css` at the root.
-- `vendor/hub-kit/`: copies of the Hub kit's changelog panel from `kit-v0.4.1` (`changelog.js`, `elements/changelog.js`,
+- `vendor/hub-kit/`: copies of the Hub kit's changelog panel from `kit-v0.4.2` (`changelog.js`, `elements/changelog.js`,
   `elements/changelog.css`), copied byte for byte. Don't edit them by hand: copy them again from the Hub's tag.
 - `src/changelog-line.js` registers `<hub-changelog>` (the version line of `index.html`, which opens the "What's new" panel from
   `CHANGELOG.md`, loaded as text in its own chunk).
