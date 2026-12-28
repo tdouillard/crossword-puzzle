@@ -11,7 +11,7 @@
 ## Stack and layout
 - Plain JavaScript (ES modules), Vite 7, Vitest 3 with jsdom and v8 coverage. No framework.
 - `index.html` + `script.js` (bootstrap) + `style.css` at the root.
-- `vendor/hub-kit/`: copies of the Hub kit's changelog panel from `kit-v0.4.2` (`changelog.js`, `elements/changelog.js`,
+- `vendor/hub-kit/`: copies of the Hub kit's changelog panel from `kit-v0.5.0` (`changelog.js`, `elements/changelog.js`,
   `elements/changelog.css`), copied byte for byte. Don't edit them by hand: copy them again from the Hub's tag.
 - `src/changelog-line.js` registers `<hub-changelog>` (the version line of `index.html`, which opens the "What's new" panel from
   `CHANGELOG.md`, loaded as text in its own chunk).
@@ -23,7 +23,7 @@
 ## Conventions
 - Default branch is `dev`: branch from `dev`, open PRs into `dev` (there is no `main`).
 - Conventional Commits, one topic per PR.
-- Every change users can notice adds a version at the top of `CHANGELOG.md` in the same commit or PR (feature = minor, fix = patch; docs, CI and internal changes need none) and sets it in `package.json` and `package-lock.json`.
+- Every change users can notice adds a version at the top of `CHANGELOG.md` in the same commit or PR (feature = minor, fix = patch; docs, CI and internal changes need none) and sets it in `package.json` and `package-lock.json`. The UI is translated (French), so each new entry is also translated into `CHANGELOG.fr.md` in the same commit or PR (same versions, dates, sections and item count; the CI check reads them).
 - No new dependency without a reason in the PR.
 - New logic in `src/grid-tools/` comes with a test next to it.
 - UI text is in French.

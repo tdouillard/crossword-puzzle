@@ -64,6 +64,7 @@ After `npm run coverage`, open `coverage/index.html` for the full HTML report. `
 
 ```
 CHANGELOG.md          versions and what changed for users, newest first
+CHANGELOG.fr.md       French translation of CHANGELOG.md (checked by CI)
 index.html            main page (header, check button, progress bar, grid container)
 script.js             app bootstrap: loads the puzzle JSON and creates the renderer
 style.css             app styles
@@ -71,7 +72,7 @@ favicon.svg           crossword-style favicon, referenced from index.html
 public/crossword.json puzzle data (copied to dist/ by Vite)
 src/grid-tools/       crossword logic: CrosswordEngine, CrosswordGridRenderer, CrosswordClueManager, with *.test.js next to them
 src/changelog-line.js the version line and its "What's new" panel (with its test next to it)
-vendor/hub-kit/       copy of the Hub kit's changelog panel (kit-v0.4.2), not edited by hand
+vendor/hub-kit/       copy of the Hub kit's changelog panel (kit-v0.5.0), not edited by hand
 scripts/              small Node script to load puzzle data into the engine
 vite.config.js        Vite config (base /crossword-puzzle/ for GitHub Pages, port 5173)
 vitest.config.js      test and coverage config (jsdom, v8 coverage)
